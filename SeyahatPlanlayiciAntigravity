@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seyahat Planlayıcı</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-plane-departure"></i> SeyahatYolcum
+            </a>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Ana Sayfa</a></li>
+                <li><a href="#planlayici">Planlayıcı</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Hayalinizdeki Seyahati Planlayın</h1>
+            <p>Tüm seyahat planlarınızı tek bir yerden yönetin, yaklaşan tatillerinizi kolayca takip edin.</p>
+            <a href="#planlayici" class="btn btn-primary btn-lg">Hemen Başla</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container" id="planlayici">
+        <div class="layout">
+            
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Add/Edit Form -->
+                <div class="card form-card">
+                    <h2 id="form-title">
+                        <i class="fa-solid fa-map-location-dot"></i> Yeni Plan Ekle
+                    </h2>
+                    <form id="plan-form">
+                        <input type="hidden" id="plan-id">
+                        
+                        <div class="form-group">
+                            <label for="title">Başlık</label>
+                            <input type="text" id="title" placeholder="Örn: Kapadokya Turu" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="location">Konum</label>
+                            <div class="input-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <input type="text" id="location" placeholder="Örn: Nevşehir" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Tarih</label>
+                            <input type="date" id="date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes">Notlar</label>
+                            <textarea id="notes" rows="4" placeholder="Gezilecek yerler, ihtiyaç listesi..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary w-100" id="submit-btn">
+                                <i class="fa-solid fa-plus"></i> Kaydet
+                            </button>
+                            <button type="button" class="btn btn-secondary w-100 hidden" id="cancel-btn">
+                                <i class="fa-solid fa-times"></i> İptal
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Calendar & Filters -->
+                <div class="card calendar-card">
+                    <h2><i class="fa-solid fa-calendar-days"></i> Takvim & Filtre</h2>
+                    <div class="calendar-wrapper">
+                        <div class="calendar-header">
+                            <button id="prev-month"><i class="fa-solid fa-chevron-left"></i></button>
+                            <h3 id="month-year">Nisan 2026</h3>
+                            <button id="next-month"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                        <div class="calendar-days">
+                            <span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span>
+                        </div>
+                        <div id="calendar-grid" class="calendar-grid"></div>
+                    </div>
+
+                    <div class="filter-group">
+                        <button class="btn btn-outline active" data-filter="all">Tümü</button>
+                        <button class="btn btn-outline" data-filter="upcoming">Yaklaşanlar</button>
+                        <button class="btn btn-outline" data-filter="past">Geçmiş</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Plans Grid -->
+            <section class="plans-section">
+                <div class="plans-header">
+                    <h2>Seyahat Planlarım</h2>
+                    <span id="plan-count" class="badge">0 Plan</span>
+                </div>
+                
+                <div id="empty-state" class="empty-state hidden">
+                    <div class="empty-icon">
+                        <i class="fa-regular fa-compass"></i>
+                    </div>
+                    <h3>Henüz bir seyahat planınız yok</h3>
+                    <p>Sol taraftaki formu kullanarak yeni maceralar eklemeye başlayın.</p>
+                </div>
+
+                <div id="plans-grid" class="plans-grid">
+                    <!-- Cards are injected via JS -->
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="iletisim">
+        <div class="footer-content">
+            <div class="logo">
+                <i class="fa-solid fa-plane-departure"></i> SeyahatYolcum
+            </div>
+            <p>Türkiye'nin en yenilikçi seyahat planlama asistanı.</p>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+            <p class="copyright">&copy; 2026 SeyahatYolcum. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
